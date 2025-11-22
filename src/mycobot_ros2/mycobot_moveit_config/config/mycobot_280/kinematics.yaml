@@ -1,0 +1,42 @@
+# Configures how a robot calculates possible positions and movements of its joints
+# to reach a desired point. It specifies which mathematical methods (solvers) to use,
+# how long to try, and how precise these calculations should be.
+arm: # Name of the joint group from the SRDF file
+  kinematics_solver: pick_ik/PickIkPlugin # IK solver plugin
+  kinematics_solver_timeout: 0.05
+  kinematics_solver_attempts: 3
+  # PickIK configuration (see pick_ik documentation for field descriptions)
+  mode: global
+  position_scale: 1.0
+  rotation_scale: 0.5
+  position_threshold: 0.001
+  orientation_threshold: 0.01
+  cost_threshold: 0.001
+  minimal_displacement_weight: 0.0
+  gd_step_size: 0.0001
+  root: base_link
+  tip: tcp
+# Typically we don't need a complex kinematics solver for the gripper. This is for demonstration purposes only.
+gripper:
+  kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+  kinematics_solver_search_resolution: 0.005
+  kinematics_solver_timeout: 0.05
+  position_only_ik: false
+  kinematics_solver_attempts: 3
+  root: base_link
+  tip: tcp
+
+arm_with_gripper:
+  kinematics_solver: pick_ik/PickIkPlugin
+  kinematics_solver_timeout: 0.05
+  kinematics_solver_attempts: 3
+  mode: global
+  position_scale: 1.0
+  rotation_scale: 0.5
+  position_threshold: 0.001
+  orientation_threshold: 0.01
+  cost_threshold: 0.001
+  minimal_displacement_weight: 0.0
+  gd_step_size: 0.0001
+  root: base_link
+  tip: tcp
